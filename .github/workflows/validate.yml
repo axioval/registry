@@ -1,0 +1,35 @@
+name: validate
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  entries:
+    name: Verify the entries
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests
+      - uses: pkl-community/setup-pkl@0bffd1602015ccf46333e880f81087e73fd1a361 # v0.0.9
+        with:
+          pkl-version: 0.32.1
+      - name: Restore the engine
+        id: engine
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/engine
+          key: engine-${{ runner.os }}-${{ hashFiles('scripts/tools.env') }}
+      - name: Build the engine
+        if: steps.engine.outputs.cache-hit != 'true'
+        run: |
+          source scripts/tools.env
+          rustup toolchain install stable --profile minimal
+          cargo +stable install --locked --root ~/engine \
+            --git https://github.com/axioval/engine --rev "$ENGINE_REVISION" axioval-cli
+      - run: AXIOVAL=~/engine/bin/axioval python3 scripts/index.py verify
+      - run: npx --yes markdownlint-cli2@0.18.1

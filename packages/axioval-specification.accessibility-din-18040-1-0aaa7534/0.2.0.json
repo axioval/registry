@@ -1,0 +1,37 @@
+{
+  "id": "axioval:specification.accessibility-din-18040-1",
+  "version": "0.2.0",
+  "kind": "ruleset",
+  "name": {
+    "default": "Accessibility, DIN 18040-1",
+    "translations": {
+      "de": "Barrierefreiheit, DIN 18040-1"
+    }
+  },
+  "description": {
+    "default": "Movement areas, clear widths and doors after DIN 18040-1.",
+    "translations": {
+      "de": "Bewegungsflächen, lichte Breiten und Türen nach DIN 18040-1."
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.2.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.2.0/accessibility-din-18040-1-0.2.0.mcs",
+  "sha256": "5da0a24d5b511203013a374d0ac78d65f3759c5bfeba0fcea58b7d5394c53122",
+  "ruleset": "sha256:f2faced82ca32fe743055d21978251556acdf1da8123fe66e6eb5a0c97c610a9",
+  "definitions": [
+    {
+      "id": "axioval:specification.accessibility-din-18040-1.definitions",
+      "version": "0.2.0",
+      "digest": "sha256:5d90a27ed5e883b47e2b866a5f94842fa926e817c0e567235b3e787960ad045c"
+    }
+  ],
+  "needs": [
+    {
+      "digest": "sha256:e9a413e6cfd2f5649507d4954aabf824b0925b6d5e094c43d35df13a48813848",
+      "id": "axioval:library.templates",
+      "version": "0.2.0"
+    }
+  ]
+}

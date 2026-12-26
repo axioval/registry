@@ -1,0 +1,37 @@
+{
+  "id": "axioval:specification.openings-penetrations",
+  "version": "0.2.0",
+  "kind": "ruleset",
+  "name": {
+    "default": "Openings and penetrations",
+    "translations": {
+      "de": "Schlitz- und Durchbruchsplanung"
+    }
+  },
+  "description": {
+    "default": "Services pass walls and slabs through openings, with room around them.",
+    "translations": {
+      "de": "Haustechnik durchdringt Wände und Decken in Öffnungen, mit Platz ringsum."
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.2.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.2.0/openings-penetrations-0.2.0.mcs",
+  "sha256": "8143ff0be6e0a22f58c5de2c124d042a99500b30f7abf7e90a1bd1ab6eb0a7cc",
+  "ruleset": "sha256:bd2715a831693e029deafa1a5d8cd282e2d2fe5885bd0e67d467f6b661d53be2",
+  "definitions": [
+    {
+      "id": "axioval:specification.openings-penetrations.definitions",
+      "version": "0.2.0",
+      "digest": "sha256:92bc64fed49204ee7d05fadf2c4b6ab247dc56016099c09ff50c443624abd207"
+    }
+  ],
+  "needs": [
+    {
+      "digest": "sha256:e9a413e6cfd2f5649507d4954aabf824b0925b6d5e094c43d35df13a48813848",
+      "id": "axioval:library.templates",
+      "version": "0.2.0"
+    }
+  ]
+}
