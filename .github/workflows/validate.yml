@@ -30,6 +30,6 @@ jobs:
           source scripts/tools.env
           rustup toolchain install stable --profile minimal
           cargo +stable install --locked --root ~/engine \
-            --git https://github.com/axioval/engine --rev "$ENGINE_REVISION" axioval-cli
+            axioval-cli --version "$ENGINE_VERSION"
       - run: AXIOVAL=~/engine/bin/axioval python3 scripts/index.py verify
       - run: npx --yes markdownlint-cli2@0.18.1
