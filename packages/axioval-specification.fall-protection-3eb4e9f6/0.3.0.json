@@ -1,0 +1,37 @@
+{
+  "id": "axioval:specification.fall-protection",
+  "version": "0.3.0",
+  "kind": "ruleset",
+  "name": {
+    "default": "Fall protection",
+    "translations": {
+      "de": "Absturzsicherung"
+    }
+  },
+  "description": {
+    "default": "Guards at the edges of floors of any outline, around openings in them, on stairs and at windows.",
+    "translations": {
+      "de": "Umwehrungen an den Kanten von Decken jeden Umrisses, um Öffnungen darin, an Treppen und an Fenstern."
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.2.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.3.0/fall-protection-0.3.0.mcs",
+  "sha256": "10dab2529fda5664a290b63ed56b202e151332aa1029c4768fac0346f82e7710",
+  "ruleset": "sha256:e740efbfe047ac2ebb1a916e3fa7047dc5af988993b903cc34996702bb994481",
+  "definitions": [
+    {
+      "id": "axioval:specification.fall-protection.definitions",
+      "version": "0.3.0",
+      "digest": "sha256:46055d55a5daad526da1c6ddd12ca0adc27ff66b945bbe837b8e181294fb4bdc"
+    }
+  ],
+  "needs": [
+    {
+      "digest": "sha256:16d7efb836642ae1ca51ca663f7461056814fe307b47c01a04efc86a49598414",
+      "id": "axioval:library.templates",
+      "version": "0.3.0"
+    }
+  ]
+}

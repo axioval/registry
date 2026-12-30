@@ -1,0 +1,37 @@
+{
+  "id": "axioval:specification.fire-safety",
+  "version": "0.3.0",
+  "kind": "ruleset",
+  "name": {
+    "default": "Fire safety",
+    "translations": {
+      "de": "Brandschutz"
+    }
+  },
+  "description": {
+    "default": "Fire ratings of compartment elements, and the doors and openings in them.",
+    "translations": {
+      "de": "Feuerwiderstand brandabschnittsbildender Bauteile sowie der Türen und Öffnungen darin."
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.2.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.3.0/fire-safety-0.3.0.mcs",
+  "sha256": "ae8fbf6ac41b7db951a50dbabf3df1f5dc491391a21eee2aebabc861695280ba",
+  "ruleset": "sha256:45a51b81b00eb93c1c7cb2a920a7f812c2739a43a30cecc5669a49e387540479",
+  "definitions": [
+    {
+      "id": "axioval:specification.fire-safety.definitions",
+      "version": "0.3.0",
+      "digest": "sha256:9d5f1ec66253ed701a10c770a8d93a1c483340656795554b41341650178ae095"
+    }
+  ],
+  "needs": [
+    {
+      "digest": "sha256:16d7efb836642ae1ca51ca663f7461056814fe307b47c01a04efc86a49598414",
+      "id": "axioval:library.templates",
+      "version": "0.3.0"
+    }
+  ]
+}
