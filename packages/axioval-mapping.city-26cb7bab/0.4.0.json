@@ -1,0 +1,29 @@
+{
+  "id": "axioval:mapping.city",
+  "version": "0.4.0",
+  "kind": "definitions",
+  "name": {
+    "default": "City model mapping",
+    "translations": {
+      "de": "Zuordnung für Stadtmodelle"
+    }
+  },
+  "description": {
+    "default": "How CityJSON and CityGML models state the roles and properties of the Axioval vocabulary.",
+    "translations": {
+      "de": "Wie CityJSON- und CityGML-Modelle die Rollen und Eigenschaften des Axioval-Vokabulars angeben."
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.4.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.4.0/mapping-city-0.4.0.mcs",
+  "sha256": "e8267fa35333530817289389c8da62fc94ee0630a351e67723582001a457ff7c",
+  "definitions": [
+    {
+      "id": "axioval:mapping.city",
+      "version": "0.4.0",
+      "digest": "sha256:0b9b5d5e347bd998fbe937d29d6ed27f210b340a9d421cf4bb2b2cf06ae00ef3"
+    }
+  ]
+}
