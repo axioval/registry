@@ -3,6 +3,7 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import index
@@ -30,6 +31,21 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn("<b>", page)
         self.assertNotIn('/"x', page)
         self.assertIn("Wände", index.page("de", [entry]))
+
+    def test_a_new_entry_is_tested_with_the_newest_mappings_and_keeps_them(self) -> None:
+        def pin(version: str) -> dict[str, str]:
+            return {"id": "x:map", "version": version, "digest": "sha256:" + version}
+
+        listed = [{"version": v, "definitions": [pin(v)]} for v in ("1.10.0", "1.2.0")]
+        listed.append({"version": "9.0.0"})  # a rule set that carries none
+        tests = [{"mappings": ["x:map", "x:own"]}, {}]
+        with mock.patch.object(index, "entries", return_value=listed):
+            self.assertEqual(index.mappings(tests, {"x:own"}, None), [pin("1.10.0")])
+            self.assertEqual(index.mappings(tests, {"x:own"}, [pin("1.2.0")]), [pin("1.2.0")])
+            with self.assertRaises(index.Refused):
+                index.mappings(tests, {"x:own"}, [])
+            with self.assertRaises(index.Refused):
+                index.mappings(tests, set(), None)
 
     def test_an_archive_needs_an_https_address(self) -> None:
         with self.assertRaises(index.Refused):

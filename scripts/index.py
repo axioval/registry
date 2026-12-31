@@ -76,20 +76,46 @@ def place(package_id: str, version: str) -> Path:
 def pinned(pin: dict[str, str]) -> dict[str, Any]:
     """The entry whose archive carries a pinned definition package."""
     for entry in entries():
-        if {key: pin[key] for key in ("id", "version", "digest")} in entry["definitions"]:
+        if {key: pin[key] for key in ("id", "version", "digest")} in entry.get("definitions", ()):
             return entry
     raise Refused(
         f"it pins {pin['id']} {pin['version']} ({pin['digest']}), which is not listed; add that first"
     )
 
 
-def described(url: str, sha256: str | None = None) -> dict[str, Any]:
+def newest(package_id: str) -> dict[str, str]:
+    """The pin of the newest listed version of a definition package."""
+    found = [
+        (order(entry), pin)
+        for entry in entries()
+        for pin in entry.get("definitions", ()) if pin["id"] == package_id
+    ]
+    if not found:
+        raise Refused(f"its tests read models with {package_id}, which is not listed; add that first")
+    return max(found, key=lambda item: item[0])[1]
+
+
+def mappings(tests: list[dict[str, Any]], known: set[str],
+             stated: list[dict[str, str]] | None) -> list[dict[str, str]]:
+    """The mappings the tests read their models with, beside the packages `known`. A
+    test names only ids: an entry keeps the versions it was listed with, `stated`,
+    and a new one takes the newest."""
+    named = {name for test in tests for name in test.get("mappings", ())} - known
+    if stated is None:
+        return [newest(name) for name in sorted(named)]
+    if {pin["id"] for pin in stated} != named:
+        raise Refused(f"its tests read models with {sorted(named)}, not with what the entry states")
+    return stated
+
+
+def described(url: str, listed: dict[str, Any] | None = None) -> dict[str, Any]:
     """The entry of the archive at `url`, once the MCS tool verifies it: an engine
-    accepts it, its tests pass, and its sources evaluate to its documents."""
+    accepts it, its tests pass, and its sources evaluate to its documents. An entry
+    already `listed` demands its SHA-256 and the mappings it was tested with."""
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         archive = folder / "package.mcs"
-        found = download(url, archive, sha256)
+        found = download(url, archive, listed and listed["sha256"])
         with zipfile.ZipFile(archive) as opened:
             metadata = json.loads(opened.read("META-INF/mcs.json"))
             if metadata.get("formatVersion") != "0.2.0":
@@ -99,6 +125,11 @@ def described(url: str, sha256: str | None = None) -> dict[str, Any]:
                 for item in metadata["inventory"]
                 if item["role"] in ("ruleset", "definition")
             }
+            tests = [
+                json.loads(opened.read(item["path"]))
+                for item in metadata["inventory"]
+                if item["role"] == "test"
+            ]
         digests = {item["path"]: "sha256:" + item["sha256"] for item in metadata["inventory"]}
         ruleset = documents.pop("normalized/ruleset.json", None)
         definitions = [
@@ -112,8 +143,13 @@ def described(url: str, sha256: str | None = None) -> dict[str, Any]:
         used = ruleset["definitionPackages"] if ruleset else []
         carried = {item["id"] for item in definitions}
         needs = [pin for pin in used if type(pin) is dict and pin["id"] not in carried]
+        tested = mappings(
+            tests,
+            carried | {pin["id"] for pin in needs},
+            None if listed is None else listed.get("testedWith", []),
+        )
         command = [sys.executable, str(tool()), "verify", str(archive)]
-        for index, pin in enumerate(needs):
+        for index, pin in enumerate(needs + tested):
             library = pinned(pin)
             file = folder / f"library-{index}.mcs"
             download(library["url"], file, library["sha256"])
@@ -140,6 +176,7 @@ def described(url: str, sha256: str | None = None) -> dict[str, Any]:
         "ruleset": digests["normalized/ruleset.json"] if ruleset else None,
         "definitions": sorted(definitions, key=lambda item: item["id"]),
         "needs": sorted(needs, key=lambda item: item["id"]),
+        "testedWith": tested,
     }
     return {key: value for key, value in entry.items() if value not in (None, [])}
 
@@ -163,7 +200,7 @@ def verify(files: list[Path]) -> None:
         entry = json.loads(file.read_text("utf-8"))
         if file.resolve() != place(entry["id"], entry["version"]):
             raise Refused(f"{file}: belongs at {place(entry['id'], entry['version'])}")
-        if render(described(entry["url"], entry["sha256"])) != file.read_text("utf-8"):
+        if render(described(entry["url"], entry)) != file.read_text("utf-8"):
             raise Refused(f"{file}: is not what `add` writes for its archive")
         print(f"{entry['id']} {entry['version']}: verified")
 
