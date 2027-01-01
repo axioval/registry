@@ -1,0 +1,29 @@
+{
+  "id": "axioval:library.templates",
+  "version": "0.4.1",
+  "kind": "definitions",
+  "name": {
+    "default": "Axioval template library",
+    "translations": {
+      "de": "Axioval-Vorlagenbibliothek"
+    }
+  },
+  "description": {
+    "default": "One rule template for every check of the Axioval engine, and composites made of its measurements.",
+    "translations": {
+      "de": "Eine Regelvorlage für jede Prüfung der Axioval-Engine und Prüfungen, die aus ihren Messungen zusammengesetzt sind."
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.3.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.4.1/templates-0.4.1.mcs",
+  "sha256": "b1e61a1c3813a1e683167834eafa9bdc9780d5bd5566aad6fc9e2db207d3c331",
+  "definitions": [
+    {
+      "id": "axioval:library.templates",
+      "version": "0.4.1",
+      "digest": "sha256:fc82832dffec12cbdf5f13ae7cd874f75817b721cb4402c3a3557be4bdedb618"
+    }
+  ]
+}

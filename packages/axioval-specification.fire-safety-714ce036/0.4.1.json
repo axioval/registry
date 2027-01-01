@@ -1,0 +1,47 @@
+{
+  "id": "axioval:specification.fire-safety",
+  "version": "0.4.1",
+  "kind": "ruleset",
+  "name": {
+    "default": "Fire safety",
+    "translations": {
+      "de": "Brandschutz"
+    }
+  },
+  "description": {
+    "default": "Fire ratings of compartment elements, and the doors and openings in them.",
+    "translations": {
+      "de": "Feuerwiderstand brandabschnittsbildender Bauteile sowie der Türen und Öffnungen darin."
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.4.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.4.1/fire-safety-0.4.1.mcs",
+  "sha256": "58c791770ea0fdeb59b1b954820d9cd8386f5112aaabc651f326c299929bcdb3",
+  "ruleset": "sha256:f83a3491f0faad3e3f2ffcc239b9815df4a22886e0f7292ed6f382e6854db0d1",
+  "needs": [
+    {
+      "digest": "sha256:fc82832dffec12cbdf5f13ae7cd874f75817b721cb4402c3a3557be4bdedb618",
+      "id": "axioval:library.templates",
+      "version": "0.4.1"
+    },
+    {
+      "digest": "sha256:2776bf7ef061e7ae36584b4dfa801f5869143749499e7590c7b0b2a7423f30e6",
+      "id": "axioval:vocabulary",
+      "version": "0.4.1"
+    }
+  ],
+  "testedWith": [
+    {
+      "id": "axioval:mapping.city",
+      "version": "0.4.1",
+      "digest": "sha256:1032c77b13a0e02ac31f77b8c312bd8987eb5704c45f4b764dd4563820985b9a"
+    },
+    {
+      "id": "axioval:mapping.ifc",
+      "version": "0.4.1",
+      "digest": "sha256:bbf9cb36decedb3c924cd144385d2f2234a759ab3fd31901d4fc5f3228774553"
+    }
+  ]
+}

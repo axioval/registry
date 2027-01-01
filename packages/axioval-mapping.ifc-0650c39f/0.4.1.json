@@ -1,0 +1,29 @@
+{
+  "id": "axioval:mapping.ifc",
+  "version": "0.4.1",
+  "kind": "definitions",
+  "name": {
+    "default": "IFC mapping",
+    "translations": {
+      "de": "IFC-Zuordnung"
+    }
+  },
+  "description": {
+    "default": "How IFC models state the roles and properties of the Axioval vocabulary.",
+    "translations": {
+      "de": "Wie IFC-Modelle die Rollen und Eigenschaften des Axioval-Vokabulars angeben."
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.4.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.4.1/mapping-ifc-0.4.1.mcs",
+  "sha256": "ab168f3eaba396c66eb8cbe16801669cd362f3fdeead204c2e0aff0823d6a155",
+  "definitions": [
+    {
+      "id": "axioval:mapping.ifc",
+      "version": "0.4.1",
+      "digest": "sha256:bbf9cb36decedb3c924cd144385d2f2234a759ab3fd31901d4fc5f3228774553"
+    }
+  ]
+}

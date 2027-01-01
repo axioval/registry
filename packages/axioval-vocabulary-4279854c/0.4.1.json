@@ -1,0 +1,29 @@
+{
+  "id": "axioval:vocabulary",
+  "version": "0.4.1",
+  "kind": "definitions",
+  "name": {
+    "default": "Axioval vocabulary",
+    "translations": {
+      "de": "Axioval-Vokabular"
+    }
+  },
+  "description": {
+    "default": "Roles and properties that rules name instead of the classes of a format.",
+    "translations": {
+      "de": "Rollen und Eigenschaften, die Regeln anstelle der Klassen eines Formats nennen."
+    }
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/axioval/library",
+  "schemaVersion": "0.4.0",
+  "url": "https://github.com/axioval/library/releases/download/v0.4.1/vocabulary-0.4.1.mcs",
+  "sha256": "7ee78af88f0718b9ddb95a01005d756db94c5ef48d16d52d8a622cf1f1bac844",
+  "definitions": [
+    {
+      "id": "axioval:vocabulary",
+      "version": "0.4.1",
+      "digest": "sha256:2776bf7ef061e7ae36584b4dfa801f5869143749499e7590c7b0b2a7423f30e6"
+    }
+  ]
+}
